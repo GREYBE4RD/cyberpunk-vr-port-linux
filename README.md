@@ -2,13 +2,13 @@
 
 A community installation and troubleshooting guide for running [Cyberpunk VR Port](https://github.com/dariulone/cyberpunk-vr-port) with Steam, Proton and SteamVR on Linux.
 
-**Guide version:** 1.0 (29 November 2026)
+**Guide version:** 1.1 (29 November 2026)
 
 > This is an independent community guide, not a fork or modified build of Cyberpunk VR Port. The original mod is developed by [dariulone and contributors](https://github.com/dariulone/cyberpunk-vr-port). Use the [official releases](https://github.com/dariulone/cyberpunk-vr-port/releases). The mod is experimental. Back up your game saves and working configuration.
 
 ## Test status
 
-The following combination reached playable VR with good reported performance. This is a report from one system, not a compatibility guarantee.
+I reached playable VR with good performance on the setup below. This is a record of my experience, not a compatibility guarantee.
 
 | Component | Tested setup |
 | --- | --- |
@@ -19,7 +19,7 @@ The following combination reached playable VR with good reported performance. Th
 | Headset | Steam Frame |
 | VR runtime | SteamVR **Stable**, OpenXR |
 | Proton | **GE-Proton11-14** |
-| Upscaling | FSR 4 Balanced with `PROTON_FSR4_UPGRADE=1` |
+| Upscaling | FSR 4 Quality (in-game setting) |
 | Display wrapper | Gamescope optional; known working with and without it |
 
 **Known remaining issue:** Slight eye strain and an apparent stereo/IPD mismatch in Cyberpunk VR Port. The SteamVR dashboard looks comfortable. Changes to scale or IPD have **not** been verified as a fix. Do not keep playing through eye strain.
@@ -45,28 +45,28 @@ If extracting using a terminal, substitute your own paths:
 GAME="/path/to/Cyberpunk 2077"; ZIP="/path/to/CyberpunkVRPort-0.2.6.zip"; unzip -o "$ZIP" -d "$GAME"
 ```
 
-Only run the extraction command with Cyberpunk closed. **Back up an existing installation before upgrading**. See [updates and rollback](docs/updates-v1.0.md).
+Only run the extraction command with Cyberpunk closed. **Back up an existing installation before upgrading**. See [updates and rollback](docs/updates-v1.1.md).
 
 ### Steam launch options
 
 **v0.2.6 and later with the XInput loader:**
 
 ```text
-WINEDLLOVERRIDES="xinput9_1_0=n,b;msvcp140,msvcp140_1,vcruntime140,vcruntime140_1,concrt140=b" PROTON_FSR4_UPGRADE=1 gamemoderun %command% --launcher-skip -skipStartScreen
+WINEDLLOVERRIDES="xinput9_1_0=n,b;msvcp140,msvcp140_1,vcruntime140,vcruntime140_1,concrt140=b" gamemoderun %command% --launcher-skip -skipStartScreen
 ```
 
 **v0.2.5.9 with the older powrprof loader (tested):**
 
 ```text
-WINEDLLOVERRIDES="powrprof=n,b;msvcp140,msvcp140_1,vcruntime140,vcruntime140_1,concrt140=b" PROTON_FSR4_UPGRADE=1 gamemoderun %command% --launcher-skip -skipStartScreen
+WINEDLLOVERRIDES="powrprof=n,b;msvcp140,msvcp140_1,vcruntime140,vcruntime140_1,concrt140=b" gamemoderun %command% --launcher-skip -skipStartScreen
 ```
 
-The extra Microsoft C/C++ runtime overrides and `PROTON_FSR4_UPGRADE=1` were part of the tested configuration; they are **not** universal requirements. The upstream mod documents `WINEDLLOVERRIDES="xinput9_1_0=n,b" %command%` for v0.2.6. If you use other mods with their own DLL loader, handle their overrides separately.
+The extra Microsoft C/C++ runtime overrides are from my working setup, not universal requirements. I omitted the FSR 4 upgrade environment variable from these commands: the game already offers FSR 4, and the VR mod does not require the variable. **I have not separately tested the setup after removing the variable.** The upstream mod documents `WINEDLLOVERRIDES="xinput9_1_0=n,b" %command%` for v0.2.6. If you use other mods with their own DLL loader, handle their overrides separately.
 
 **Optional Gamescope for v0.2.6:**
 
 ```text
-WINEDLLOVERRIDES="xinput9_1_0=n,b;msvcp140,msvcp140_1,vcruntime140,vcruntime140_1,concrt140=b" PROTON_FSR4_UPGRADE=1 gamemoderun gamescope -W 1920 -H 1080 -f -- %command% --launcher-skip -skipStartScreen
+WINEDLLOVERRIDES="xinput9_1_0=n,b;msvcp140,msvcp140_1,vcruntime140,vcruntime140_1,concrt140=b" gamemoderun gamescope -W 1920 -H 1080 -f -- %command% --launcher-skip -skipStartScreen
 ```
 
 Without gamescope I was unable to select the regular Cyberpunk menu items, e.g. changing graphical settings. This fixed it for me with my Sway/Wayland setup, may not apply to other DEs. The Gamescope `1920x1080` size is a **desktop window size**, not the Steam Frame's per-eye render resolution. It is optional, not a proven performance fix.
@@ -83,18 +83,19 @@ This causes SteamVR to use the X11 route under this setup. It is a tested workar
 
 Follow the [upstream installation notes](https://github.com/dariulone/cyberpunk-vr-port#installation). In particular, **disable the game's built-in frame generation**. The VR mod has its own frame-generation system. Also disable the visual post-effects, dynamic resolution scaling, VSync, FPS cap, HDR and low-latency options that the upstream README specifies for VR.
 
-Our graphics configuration, as checked in Cyberpunk's active settings file:
+My graphics configuration, using the latest settings I selected:
 
 | Setting | Recorded value |
 | --- | --- |
 | Resolution scaling | FSR 4 |
-| FSR 4 quality | Balanced |
+| FSR 4 quality | Quality |
 | Game frame generation | Off |
-| FSR 3 frame generation | False |
+| Game FSR 3 frame generation | False |
+| VR Port frame generation | FSR 3 extrapolation (selected in mod) |
 | Texture quality | High |
 | Level of detail | High |
 
-These are **our working settings**, not a blanket recommendation for every GPU. Higher texture quality increases VRAM use. See [configuration and tuning](docs/configuration-v1.0.md).
+These are my chosen settings, not a blanket recommendation for every GPU. I selected FSR 4 Quality and VR Port FSR 3 extrapolation after the last graphics-file inspection; actual synthetic-frame output has not been independently measured. Higher texture quality increases VRAM use. See [configuration and tuning](docs/configuration-v1.1.md).
 
 ## Where files are stored
 
@@ -111,9 +112,9 @@ The file at `cyberpunkvrport/config/UserSettings.json` is **not necessarily the 
 
 ## Documentation
 
-- [Configuration, graphics and VR settings](docs/configuration-v1.0.md)
-- [Troubleshooting and known issues](docs/troubleshooting-v1.0.md)
-- [Upgrading, backups and rollback](docs/updates-v1.0.md)
+- [Configuration, graphics and VR settings](docs/configuration-v1.1.md)
+- [Troubleshooting and known issues](docs/troubleshooting-v1.1.md)
+- [Upgrading, backups and rollback](docs/updates-v1.1.md)
 
 ## Scope and sources
 
@@ -124,4 +125,4 @@ This repository provides documentation only. It does not distribute game files, 
 - [v0.2.5.9 release notes](https://github.com/dariulone/cyberpunk-vr-port/releases/tag/0.2.5.9)
 - [v0.2.6 release notes](https://github.com/dariulone/cyberpunk-vr-port/releases/tag/0.2.6)
 
-**Guide status:** 0.2.5.9 is the last confirmed working mod version in this guide. Update this statement only after testing a newer version on Linux.
+**Guide status:** 0.2.5.9 is the last mod version I confirmed working on this system. I will update the baseline after testing a newer version on Linux.
