@@ -36,7 +36,7 @@ The following combination reached playable VR with good reported performance. Th
 **Example installation path from the tested system:**
 
 ```text
-/mnt/linflux2/SteamLibrary/steamapps/common/Cyberpunk 2077
+/path/to/SteamLibrary/steamapps/common/Cyberpunk 2077
 ```
 
 If extracting using a terminal, substitute your own paths:
@@ -69,7 +69,7 @@ The extra Microsoft C/C++ runtime overrides and `PROTON_FSR4_UPGRADE=1` were par
 WINEDLLOVERRIDES="xinput9_1_0=n,b;msvcp140,msvcp140_1,vcruntime140,vcruntime140_1,concrt140=b" PROTON_FSR4_UPGRADE=1 gamemoderun gamescope -W 1920 -H 1080 -f -- %command% --launcher-skip -skipStartScreen
 ```
 
-The Gamescope `1920x1080` size is a **desktop window size**, not the Steam Frame's per-eye render resolution. It is optional, not a proven performance fix.
+Without gamescope I was unable to select the regular Cyberpunk menu items, e.g. changing graphical settings. This fixed it for me with my Sway/Wayland setup, may not apply to other DEs. The Gamescope `1920x1080` size is a **desktop window size**, not the Steam Frame's per-eye render resolution. It is optional, not a proven performance fix.
 
 **SteamVR launch options on the tested Sway/Wayland system:**
 
