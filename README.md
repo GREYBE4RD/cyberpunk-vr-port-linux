@@ -2,7 +2,7 @@
 
 A community installation and troubleshooting guide for running [Cyberpunk VR Port](https://github.com/dariulone/cyberpunk-vr-port) with Steam, Proton and SteamVR on Linux.
 
-**Guide version:** 1.2 (30 November 2026)
+**Guide version:** 1.3 (30 November 2026)
 
 > This is an independent community guide, not a fork or modified build of Cyberpunk VR Port. The original mod is developed by [dariulone and contributors](https://github.com/dariulone/cyberpunk-vr-port). Use the [official releases](https://github.com/dariulone/cyberpunk-vr-port/releases). The mod is experimental. Back up your game saves and working configuration.
 
@@ -16,8 +16,8 @@ I have tested **Cyberpunk VR Port 0.2.6** successfully on the setup below. It wo
 | VR Port | **0.2.6, tested and working**; 0.2.5.9 was the previous working version |
 | Linux | Arch Linux, Sway (Wayland) |
 | CPU / GPU | Ryzen 7 5800XT / Radeon RX 9070 XT (RADV) |
-| Headset | Steam Frame |
-| VR runtime | SteamVR **Stable**, OpenXR |
+| Headset | Steam Frame, **Beta** software branch |
+| VR runtime | **SteamVR Beta**, OpenXR |
 | Proton | **GE-Proton11-14** |
 | Upscaling | FSR 4 enabled (Quality was previously selected; current preset not rechecked) |
 | Frame generation | VR Port FSR 3 extrapolation enabled; game's built-in FG disabled |
@@ -29,7 +29,7 @@ I have tested **Cyberpunk VR Port 0.2.6** successfully on the setup below. It wo
 ## Quick installation
 
 1. Install Cyberpunk 2077 on Steam and launch it **once without the mod**. Reach the main menu, then exit.
-2. Install SteamVR, set up your headset/streaming connection and verify a normal SteamVR game works first.
+2. Install SteamVR, set up your headset/streaming connection and verify a normal SteamVR game works first. My current tested setup uses **SteamVR Beta** and **Steam Frame Beta**. These are update channels; I have not recorded specific build numbers.
 3. Select **GE-Proton11-14** for Cyberpunk under Steam → Properties → Compatibility (or test another recent Proton version; only this one is verified here).
 4. Download the official mod ZIP from [Cyberpunk VR Port releases](https://github.com/dariulone/cyberpunk-vr-port/releases). **Version 0.2.6 uses a different loader than 0.2.5.9.**
 5. In Steam, open Cyberpunk → Properties → Installed Files → Browse to find the game directory. Extract the ZIP **into that directory**, the directory containing `bin/` and `archive/`, not into a nested folder.
@@ -47,7 +47,7 @@ If extracting using a terminal, substitute your own paths:
 GAME="/path/to/Cyberpunk 2077"; ZIP="/path/to/CyberpunkVRPort-0.2.6.zip"; unzip -o "$ZIP" -d "$GAME"
 ```
 
-Only run the extraction command with Cyberpunk closed. **Back up an existing installation before upgrading**. See [updates and rollback](docs/updates-v1.2.md).
+Only run the extraction command with Cyberpunk closed. **Back up an existing installation before upgrading**. See [updates and rollback](docs/updates-v1.3.md).
 
 ### Steam launch options
 
@@ -73,7 +73,7 @@ WINEDLLOVERRIDES="xinput9_1_0=n,b;msvcp140,msvcp140_1,vcruntime140,vcruntime140_
 
 Without Gamescope I couldn't reliably use the game's regular settings menus under Sway. The 1280×720 Gamescope window lets me use them without taking up a whole monitor. The size controls the **desktop window**, not the Steam Frame's per-eye render resolution. Removing Gamescope is possible on other desktops; I have not compared the effect of changing the mod and window mode independently.
 
-**SteamVR launch options on the tested Sway/Wayland system:**
+**SteamVR Beta launch options on my tested Sway/Wayland system:**
 
 ```text
 env -u WAYLAND_DISPLAY SDL_VIDEODRIVER=x11 %command%
@@ -95,7 +95,7 @@ My current **v0.2.6** configuration is:
 | Cyberpunk built-in frame generation | Disabled in the last verified game settings |
 | VR Port frame generation | Enabled, FSR 3 extrapolation mode |
 
-The exact current Medium/High split and synthetic-frame output have not been independently checked. These are the settings that work on my system, not a general preset. See [configuration and tuning](docs/configuration-v1.2.md).
+The exact current Medium/High split and synthetic-frame output have not been independently checked. These are the settings that work on my system, not a general preset. See [configuration and tuning](docs/configuration-v1.3.md).
 
 ## Other Cyberpunk mods
 
@@ -122,9 +122,9 @@ The file at `cyberpunkvrport/config/UserSettings.json` is **not necessarily the 
 
 ## Documentation
 
-- [Configuration, graphics and VR settings](docs/configuration-v1.2.md)
-- [Troubleshooting and known issues](docs/troubleshooting-v1.2.md)
-- [Upgrading, backups and rollback](docs/updates-v1.2.md)
+- [Configuration, graphics and VR settings](docs/configuration-v1.3.md)
+- [Troubleshooting and known issues](docs/troubleshooting-v1.3.md)
+- [Upgrading, backups and rollback](docs/updates-v1.3.md)
 
 ## Scope and sources
 
@@ -135,4 +135,4 @@ This repository provides documentation only. It does not distribute game files, 
 - [v0.2.5.9 release notes](https://github.com/dariulone/cyberpunk-vr-port/releases/tag/0.2.5.9)
 - [v0.2.6 release notes](https://github.com/dariulone/cyberpunk-vr-port/releases/tag/0.2.6)
 
-**Guide status:** 0.2.6 is my current confirmed working Linux build. My earlier v0.2.5.9 results remain documented for reference.
+**Guide status:** 0.2.6 works on my Linux setup with SteamVR Beta and Steam Frame Beta. My earlier v0.2.5.9 results remain documented for reference.
